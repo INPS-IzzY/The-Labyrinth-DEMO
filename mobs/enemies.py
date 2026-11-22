@@ -16,10 +16,6 @@ class Monster:
     
     def render(self, surface):
         if self.direction == 1:
-            print("facing right")
-        elif self.direction == -1:
-            print("facing left")
-        if self.direction == 1:
             surface.blit(self.image, (self.x, self.y))
         else:
             surface.blit(pygame.transform.flip(self.image, True, False), (self.x, self.y))
@@ -37,7 +33,6 @@ class Siren(Monster):
         if seconds % 750 == 0:
             self.direction *= -1
         self.x += speed * self.direction
-        print(seconds)
         
     def futurestuff():
         def sing():

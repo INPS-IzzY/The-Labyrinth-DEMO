@@ -47,6 +47,7 @@ pygame.init()
 pygame.display.init()
 pygame.font.init()
 
+#the width and height of the screen obviously
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 #plyr cant go passed 0 or 1280 on the x axis, and 0 or 720 on the y axis
@@ -55,7 +56,7 @@ class Scene:
     def handle_event(self, ev): pass
     def update(self): pass
     def draw(self, surf): pass
-
+    
 class MenuScene(Scene):
     def __init__(self, game):
         self.game = game
@@ -90,16 +91,13 @@ class Game:
         self.theo.move(keys)
         self.theo.render(self.screen)
 
-    #def Update(self):
-    
-
     def ground(self):
-        self.image = pygame.image.load("ground.jpg").convert_alpha()
-        self.image = pygame.transform.scale(self.image, (1280, 210))
+        self.image = pygame.image.load("ground.jpg").convert()
+        self.image = pygame.transform.scale(self.image, (SCREEN_WIDTH, 210))
         self.screen.blit(self.image, (0, 510))
+        self.groundRect = self.ground.get_rect()
 
     def run(self):
-        
         self.TheseusInitial()
         self.sirens()
         self.harpy()
