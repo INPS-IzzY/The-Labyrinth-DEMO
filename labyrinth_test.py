@@ -65,6 +65,7 @@ class MenuScene(Scene):
 
 class Game:
     def __init__(self):
+        self.clock = pygame.time.Clock()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
         pygame.display.set_caption("The Labyrinth")
         self.scene: Scene = MenuScene(self)
@@ -114,6 +115,7 @@ class Game:
             self.harpy()
             self.ground()
             pygame.display.flip()
+            self.clock.tick(60)
             
 
 if __name__ == "__main__":

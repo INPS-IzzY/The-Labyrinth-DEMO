@@ -23,7 +23,7 @@ class plyr:
             print(seconds)
         return seconds
     
-    def move(self, keys, speed = 1.5):
+    def move(self, keys, speed = 5):
         if keys[pygame.K_w]:
             #jump: plyr goes up to climax of the jump, then falls back down to the ground, 
             #note: this key is disabled for a few seconds until the player reaches the ground

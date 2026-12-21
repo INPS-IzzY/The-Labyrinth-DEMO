@@ -26,11 +26,11 @@ class Siren(Monster):
         self.image = pygame.image.load("siren.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (150, 200))
 
-    def move(self, speed = 1):
+    def move(self, speed = 4):
         global seconds
         print(seconds)
         seconds += 1
-        if seconds % 750 == 0:
+        if seconds % 200 == 0:
             self.direction *= -1
         self.x += speed * self.direction
         
