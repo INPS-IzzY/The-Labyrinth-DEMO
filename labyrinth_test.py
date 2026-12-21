@@ -95,7 +95,7 @@ class Game:
         self.image = pygame.image.load("ground.jpg").convert()
         self.image = pygame.transform.scale(self.image, (SCREEN_WIDTH, 210))
         self.screen.blit(self.image, (0, 510))
-        self.groundRect = self.ground.get_rect(topleft=(0, 510))
+        self.groundRect = self.image.get_rect(topleft=(0, 510))
 
     def run(self):
         self.TheseusInitial()
