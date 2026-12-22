@@ -28,7 +28,6 @@ class Siren(Monster):
 
     def move(self, speed = 4):
         global seconds
-        print(seconds)
         seconds += 1
         if seconds % 200 == 0:
             self.direction *= -1

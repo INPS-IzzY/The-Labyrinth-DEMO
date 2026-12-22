@@ -102,6 +102,7 @@ class Game:
         self.TheseusInitial()
         self.sirens()
         self.harpy()
+        self.ground()
         
         while True:
             for event in pygame.event.get():
@@ -113,7 +114,6 @@ class Game:
             self.TheseusMove()
             self.sirensMove()
             self.harpy()
-            self.ground()
             pygame.display.flip()
             self.clock.tick(60)
             
