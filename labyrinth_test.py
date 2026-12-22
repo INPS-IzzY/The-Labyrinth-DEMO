@@ -41,6 +41,7 @@ import random as ran
 import time
 from mobs.enemies import Harpy, Siren
 from plyr import Theseus
+from solids import Solid
 
 
 pygame.init()
@@ -67,6 +68,7 @@ class Game:
     def __init__(self):
         self.clock = pygame.time.Clock()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
+        self.solids = [Solid("ground.jpg", 0, 510, SCREEN_WIDTH, 210)]
         pygame.display.set_caption("The Labyrinth")
         self.scene: Scene = MenuScene(self)
 
@@ -92,17 +94,14 @@ class Game:
         self.theo.move(keys)
         self.theo.render(self.screen)
 
-    def ground(self):
-        self.image = pygame.image.load("ground.jpg").convert()
-        self.image = pygame.transform.scale(self.image, (SCREEN_WIDTH, 210))
-        self.screen.blit(self.image, (0, 510))
-        self.groundRect = self.image.get_rect(topleft=(0, 510))
+    def draw_solids(self, surface):
+        for solid in self.solids:
+            solid.draw(surface)
 
     def run(self):
         self.TheseusInitial()
         self.sirens()
         self.harpy()
-        self.ground()
         
         while True:
             for event in pygame.event.get():
@@ -114,6 +113,7 @@ class Game:
             self.TheseusMove()
             self.sirensMove()
             self.harpy()
+            self.draw_solids(self.screen)
             pygame.display.flip()
             self.clock.tick(60)
             
