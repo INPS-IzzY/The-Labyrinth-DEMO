@@ -1,14 +1,14 @@
 import pygame
 import time
+from body import Body
 seconds = 0
 
-class Monster:
+class Monster(Body):
     #cyclopses, hecatonkiries, sirens, harpies
 
     def __init__(self, x, y):
+        super().__init__(x, y)
         self.image = "default mon"
-        self.x = x
-        self.y = y
         self.direction = 1
     def pathfinding():
         if plyr in sight():

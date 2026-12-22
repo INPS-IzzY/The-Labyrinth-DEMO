@@ -92,6 +92,7 @@ class Game:
     def TheseusMove(self):
         keys = pygame.key.get_pressed()
         self.theo.move(keys)
+        self.theo.apply_gravity(self.solids)
         self.theo.render(self.screen)
 
     def draw_solids(self, surface):
@@ -102,7 +103,7 @@ class Game:
         self.TheseusInitial()
         self.sirens()
         self.harpy()
-        
+
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:

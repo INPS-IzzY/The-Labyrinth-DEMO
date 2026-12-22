@@ -1,13 +1,13 @@
 import pygame
 import time
 import math
+from body import Body
 
-class plyr:
+class plyr(Body):
     #Theseus
     def __init__(self, x, y):
+        super().__init__(x, y)
         self.image = "default plyr"
-        self.x = x
-        self.y = y
         self.facing = True
           
     def render(self, surface):
