@@ -11,7 +11,7 @@ TAP_STRENGTH = -10.5
 #adds smoothness to jumps
 JUMP_BUFFER = 9
 
-#if i wanted other players, i dont but like this is how i was told to do it so yea
+#if i wanted other players, i dont know y but like this is how i was told to do it so yea
 class plyr(Body):
     def __init__(self, x, y):
         super().__init__(x, y)

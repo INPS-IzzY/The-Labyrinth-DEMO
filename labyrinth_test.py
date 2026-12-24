@@ -50,8 +50,8 @@ pygame.display.init()
 pygame.font.init()
 
 #the width and height of the screen obviously
-SCREEN_WIDTH = 1280
-SCREEN_HEIGHT = 720
+SCREEN_WIDTH = 1480
+SCREEN_HEIGHT = 850
 #plyr cant go passed 0 or 1280 on the x axis, and 0 or 720 on the y axis
 
 class Scene:
@@ -75,14 +75,14 @@ class Game:
         self.scene: Scene = MenuScene(self)
 
     def sirens(self):
-        self.Sireny = Siren(12,310)
+        self.Sireny = Siren(12,210)
         self.Sireny.render(self.screen)
 
     def sirensMove(self):
         self.Sireny.move()
+        self.Sireny.apply_gravity(self.solids)
         self.Sireny.render(self.screen)
-        print(self.Sireny.x)
-
+        
     def harpy(self):
         self.harp = Harpy(500,100)
         self.harp.render(self.screen)

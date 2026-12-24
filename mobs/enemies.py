@@ -10,6 +10,7 @@ class Monster(Body):
         super().__init__(x, y)
         self.image = "default mon"
         self.direction = 1
+        
     def pathfinding():
         if plyr in sight():
             move.Monster(plyr.x, x)
@@ -53,5 +54,6 @@ class Harpy(Monster):
     direction = 1
     def __init__(self, x, y):
         super().__init__(x, y)
+        self.has_gravity = False
         self.image = pygame.image.load("harpy.jpg").convert_alpha()
         self.image = pygame.transform.scale(self.image, (150, 200))
