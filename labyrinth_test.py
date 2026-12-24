@@ -34,6 +34,7 @@
 Harpy not rendering
 """
 
+#imports
 import pygame
 import sys
 import math
@@ -64,6 +65,7 @@ class MenuScene(Scene):
         self.options = ["PLAY", "QUIT"]
         self.sel = 0
 
+#prepin stuff to get loaded
 class Game:
     def __init__(self):
         self.clock = pygame.time.Clock()
@@ -99,11 +101,13 @@ class Game:
         for solid in self.solids:
             solid.draw(surface)
 
+#the actual loading and playing of the game
     def run(self):
         self.TheseusInitial()
         self.sirens()
         self.harpy()
 
+#refreshes every frame
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:

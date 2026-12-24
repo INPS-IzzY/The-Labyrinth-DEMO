@@ -1,27 +1,33 @@
+#imports
 import pygame
 import time
 import math
 from body import Body
 
+#numbers to be reused
+#to diff from simple tap to hold
 JUMP_STRENGTH = -16.7
 TAP_STRENGTH = -10.5
+#adds smoothness to jumps
 JUMP_BUFFER = 9
 
+#if i wanted other players, i dont but like this is how i was told to do it so yea
 class plyr(Body):
-    #Theseus
     def __init__(self, x, y):
         super().__init__(x, y)
         self.image = "default plyr"
         self.facing = True
         self.jump_held = False
         self.jump_buffer = 0
-          
+
+    #makes mboi turn
     def render(self, surface):
         if self.facing:
             surface.blit(self.image, (self.x, self.y))
         else:
             surface.blit(pygame.transform.flip(self.image, True, False), (self.x, self.y))
-    
+
+    #movement yknow
     def move(self, keys, speed = 5):
         if keys[pygame.K_w] and not self.jump_held:
             self.jump_buffer = JUMP_BUFFER
@@ -50,7 +56,7 @@ class plyr(Body):
             if self.x < 0:
                 self.x += speed
                 
-
+#the big man
 class Theseus(plyr):
     def __init__(self, x, y):
         super().__init__(x, y)
