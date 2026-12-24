@@ -60,7 +60,7 @@ class plyr(Body):
 class Theseus(plyr):
     def __init__(self, x, y):
         super().__init__(x, y)
-        self.image = pygame.image.load("theseus.png").convert_alpha()
-        self.image = pygame.transform.scale(self.image, (100, 150))
+        self.image = pygame.image.load("theseusn.png").convert_alpha()
+        self.image = pygame.transform.scale(self.image, (100, 100))
         (self.image)
     
