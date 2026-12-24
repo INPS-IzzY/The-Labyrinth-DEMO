@@ -34,7 +34,6 @@ class plyr(Body):
 
         if self.jump_buffer > 0:
             self.jump_buffer -= 1
-        self.jump_held = keys[pygame.K_w]
 
         if not keys[pygame.K_w] and self.vel_y < TAP_STRENGTH:
             self.vel_y = TAP_STRENGTH
