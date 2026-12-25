@@ -50,6 +50,18 @@ class plyr(Body):
 
         if not self.on_ground:
             speed = AIR_SPEED
+
+        if keys[pygame.K_s]:
+            self.image = self.crouch
+            self.image = pygame.transform.scale(self.image, (100, 100))
+            speed = 3.5
+            if self.on_ground == False:
+                body.GRAVITY = 7
+        else:
+            self.image = self.normal
+            self.image = pygame.transform.scale(self.image, (100, 100))
+            speed = 5
+            body.GRAVITY = 0.4 * (1.3 ** 2)
         
         if keys[pygame.K_d]:
             self.x += speed
@@ -62,20 +74,7 @@ class plyr(Body):
             self.facing = False
             if self.x < 0:
                 self.x += speed
-
-        if keys[pygame.K_s]:
-            self.image = self.crouch
-            self.image = pygame.transform.scale(self.image, (100, 100))
-            speed = 1
-            if self.on_ground == False:
-                body.GRAVITY = 7
-        else:
-            self.image = self.normal
-            self.image = pygame.transform.scale(self.image, (100, 100))
-            speed = 5
-            body.GRAVITY = 0.4 * (1.3 ** 2)
-                
-                
+                            
 #the big man
 class Theseus(plyr):
     def __init__(self, x, y):
