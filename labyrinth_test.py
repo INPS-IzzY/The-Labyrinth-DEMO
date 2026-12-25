@@ -50,7 +50,12 @@ class Game:
     def harpy(self):
         self.harp = Harpy(500,100)
         self.harp.render(self.screen)
-    
+
+    def harpyMove(self):
+        self.harp.move()
+        self.harp.apply_gravity(self.solids)
+        self.harp.render(self.screen)
+
     def TheseusInitial(self):
         self.theo = Theseus(640,360)
         self.theo.render(self.screen)
@@ -81,7 +86,7 @@ class Game:
             self.scene.draw(self.screen)
             self.TheseusMove()
             self.sirensMove()
-            self.harpy()
+            self.harpyMove()
             self.draw_solids(self.screen)
             pygame.display.flip()
             self.clock.tick(60)
