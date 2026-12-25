@@ -3,6 +3,7 @@ import pygame
 import time
 import math
 from body import Body
+import body
 
 #numbers to be reused
 #to diff from simple tap to hold
@@ -12,7 +13,7 @@ TAP_STRENGTH = -10.5 * 1.3
 JUMP_BUFFER = 9
 
 #so you can go faster in the air
-AIR_SPEED = 6.5
+AIR_SPEED = 7.5
 
 #if i wanted other players, i dont know y but like this is how i was told to do it so yea
 class plyr(Body):
@@ -61,12 +62,30 @@ class plyr(Body):
             self.facing = False
             if self.x < 0:
                 self.x += speed
+
+        if keys[pygame.K_s]:
+            self.image = self.crouch
+            self.image = pygame.transform.scale(self.image, (100, 100))
+            speed = 1
+            if self.on_ground == False:
+                body.GRAVITY = 7
+        else:
+            self.image = self.normal
+            self.image = pygame.transform.scale(self.image, (100, 100))
+            speed = 5
+            body.GRAVITY = 0.4 * (1.3 ** 2)
+                
                 
 #the big man
 class Theseus(plyr):
     def __init__(self, x, y):
         super().__init__(x, y)
-        self.image = pygame.image.load("theseusn.png").convert_alpha()
+
+        self.normal = pygame.image.load("theseusn.png").convert_alpha()
+        self.attack = pygame.image.load("theseusa.png").convert_alpha()
+        self.block = pygame.image.load("theseusb.png").convert_alpha()
+        self.crouch = pygame.image.load("theseusc.png").convert_alpha()
+        self.iframes = pygame.image.load("theseusi.png").convert_alpha()
+        
+        self.image = self.normal
         self.image = pygame.transform.scale(self.image, (100, 100))
-        (self.image)
-    

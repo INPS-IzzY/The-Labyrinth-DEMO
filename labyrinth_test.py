@@ -52,7 +52,7 @@ class Game:
         self.harp.render(self.screen)
 
     def harpyMove(self):
-        self.harp.move()
+       #self.harp.move()
         self.harp.apply_gravity(self.solids)
         self.harp.render(self.screen)
 
