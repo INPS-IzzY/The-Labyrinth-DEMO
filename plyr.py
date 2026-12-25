@@ -6,10 +6,13 @@ from body import Body
 
 #numbers to be reused
 #to diff from simple tap to hold
-JUMP_STRENGTH = -16.7
-TAP_STRENGTH = -10.5
+JUMP_STRENGTH = -16.7 * 1.3
+TAP_STRENGTH = -10.5 * 1.3
 #adds smoothness to jumps
 JUMP_BUFFER = 9
+
+#so you can go faster in the air
+AIR_SPEED = 6.5
 
 #if i wanted other players, i dont know y but like this is how i was told to do it so yea
 class plyr(Body):
@@ -43,7 +46,10 @@ class plyr(Body):
 
         if not keys[pygame.K_w] and self.vel_y < TAP_STRENGTH:
             self.vel_y = TAP_STRENGTH
-                
+
+        if not self.on_ground:
+            speed = AIR_SPEED
+        
         if keys[pygame.K_d]:
             self.x += speed
             self.facing = True

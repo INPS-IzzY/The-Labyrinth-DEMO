@@ -1,4 +1,4 @@
-GRAVITY = 0.5 #non arbitrary number but what does work best
+GRAVITY = 0.4 * (1.3 ** 2) #non arbitrary number but what does work best
 
 class Body:
     def __init__(self, x, y):
