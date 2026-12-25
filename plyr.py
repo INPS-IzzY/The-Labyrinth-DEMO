@@ -23,13 +23,23 @@ class plyr(Body):
         self.facing = True
         self.jump_held = False
         self.jump_buffer = 0
+        self.top = 0
+        self.height = 100
 
-    #makes mboi turn
+    #so he can bleed
+    def get_hurtbox(self):
+        return pygame.Rect(self.x, self.y + self.top, 100, self.height)
+    
+    #so he can be seen
     def render(self, surface):
+        #makes mboi turn
         if self.facing:
             surface.blit(self.image, (self.x, self.y))
         else:
             surface.blit(pygame.transform.flip(self.image, True, False), (self.x, self.y))
+        
+        #i wanna see him get hurt
+        pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
 
     #movement yknow
     def move(self, keys, speed = 5):
@@ -53,14 +63,17 @@ class plyr(Body):
 
         if keys[pygame.K_s]:
             self.image = self.crouch
+            self.top = 40
+            self.height = 60
             self.image = pygame.transform.scale(self.image, (100, 100))
             speed = 3.5
             if self.on_ground == False:
                 body.GRAVITY = 7
         else:
             self.image = self.normal
+            self.top = 0
+            self.height = 100
             self.image = pygame.transform.scale(self.image, (100, 100))
-            speed = 5
             body.GRAVITY = 0.4 * (1.3 ** 2)
         
         if keys[pygame.K_d]:
