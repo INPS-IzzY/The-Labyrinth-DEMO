@@ -45,21 +45,44 @@ class plyr(Body):
         pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
 
     #small violence
-    def light_attack(self, surface):
-        click = pygame.mouse.get_pressed()[0]
+    def heavy_attack(self, surface, keys):
+        click = pygame.mouse.get_pressed()[2]
+        if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+            self.image = pygame.transform.scale(self.light_attack, (200, 100))
+            self.attack_timer = 24
         if click and not self.click_held and self.attack_timer == 0:
-            self.image = pygame.transform.scale(self.attack, (200, 100))
-            self.attack_timer = 30
+            self.image = pygame.transform.scale(self.light_attack, (200, 100))
+            self.attack_timer = 13
         self.click_held = click
 
         if self.attack_timer > 0:
             self.attack_timer -= 1
 
             if self.facing:
-                attack_rect = pygame.Rect(self.x + 125, self.y + 20, 50, 60)
+                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             else:
-                attack_rect = pygame.Rect(self.x - 75, self.y + 20, 50, 60)
+                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+
+        #big violence
+        """def light_attack(self, surface, keys):
+                click = pygame.mouse.get_pressed()[0]
+                if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+                    self.image = pygame.transform.scale(self.light_attack, (200, 100))
+                    self.attack_timer = 24
+                if click and not self.click_held and self.attack_timer == 0:
+                    self.image = pygame.transform.scale(self.light_attack, (200, 100))
+                    self.attack_timer = 13
+                self.click_held = click
+        
+                if self.attack_timer > 0:
+                    self.attack_timer -= 1
+        
+                    if self.facing:
+                        attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+                    else:
+                        attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+                    pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)"""
 
     #movement yknow
     def move(self, keys, speed = 5):
@@ -115,7 +138,7 @@ class Theseus(plyr):
 
         #current states
         self.normal = pygame.image.load("theseusn.png").convert_alpha()
-        self.attack = pygame.image.load("theseusa.png").convert_alpha()
+        self.light_attack = pygame.image.load("theseusl.png").convert_alpha()
         self.block = pygame.image.load("theseusb.png").convert_alpha()
         self.crouch = pygame.image.load("theseusc.png").convert_alpha()
         self.iframes = pygame.image.load("theseusi.png").convert_alpha()
