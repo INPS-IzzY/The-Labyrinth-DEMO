@@ -35,7 +35,7 @@ class plyr(Body):
 
     #so he can bleed
     def get_hurtbox(self):
-        if self.spotDodge_timer > 50 or self.roll_timer > 58:
+        if self.spotDodge_timer > 50 or self.roll_timer > 30:
             return pygame.Rect(0, 0, 0, 0)
         return pygame.Rect(self.x, self.y + self.top, 100, self.height)
         
@@ -63,7 +63,7 @@ class plyr(Body):
             self.attack_cooldown -= 1
 
         #cant light attack while dodging
-        if self.spotDodge_timer > 50 or self.roll_timer > 50:
+        if self.spotDodge_timer > 50 or self.roll_timer > 22:
             return
 
         #crouch light attack
@@ -115,7 +115,7 @@ class plyr(Body):
         click = pygame.mouse.get_pressed()[2]
 
         #cant heavy attack while dodging
-        if self.spotDodge_timer > 50 or self.roll_timer > 50:
+        if self.spotDodge_timer > 50 or self.roll_timer > 22:
             return
         
         #crouch heavy attack
@@ -164,7 +164,7 @@ class plyr(Body):
     def move(self, keys, speed = 5):
         SWING_AIR_SPEED = 4
         #cant move while dodging
-        if self.spotDodge_timer > 50 or self.roll_timer > 50:
+        if self.spotDodge_timer > 50 or self.roll_timer > 22:
             return
         #movement while attacking
         if self.attack_timer > 0:
@@ -241,6 +241,12 @@ class plyr(Body):
         elif press and not self.space_held and self.spotDodge_timer > 50 and self.roll_timer == 0:
             self.spotDodge_timer = 50
             self.roll_timer = 50
+
+        elif press and not self.space_held and not self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0:
+            self.spotDodge_timer = 50
+            self.roll_timer = 50
+            body.GRAVITY = 0.4 * (1.3 ** 2)
+
         self.space_held = press
 
         #spot dodge cooldown
@@ -254,6 +260,8 @@ class plyr(Body):
         if self.roll_timer > 0:
             self.roll_timer -= 1
         if self.roll_timer > 30:
+            if self.roll_timer > 36:
+                self.vel_y = 0
             if self.facing:
                 self.x += speed
             else:
