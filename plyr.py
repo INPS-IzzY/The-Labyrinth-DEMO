@@ -35,7 +35,7 @@ class plyr(Body):
 
     #so he can bleed
     def get_hurtbox(self):
-        if self.spotDodge_timer > 30:
+        if self.spotDodge_timer > 78 or self.roll_timer > 58:
             return pygame.Rect(0, 0, 0, 0)
         return pygame.Rect(self.x, self.y + self.top, 100, self.height)
         
@@ -62,8 +62,8 @@ class plyr(Body):
         if self.attack_cooldown > 0:
             self.attack_cooldown -= 1
 
-        #cant light attack while spot dodging
-        if self.spotDodge_timer > 30:
+        #cant light attack while dodging
+        if self.spotDodge_timer > 78 or self.roll_timer > 50:
             return
 
         #crouch light attack
@@ -114,30 +114,27 @@ class plyr(Body):
         #right click
         click = pygame.mouse.get_pressed()[2]
 
-        if self.attack_cooldown > 0:
-            self.attack_cooldown -= 1
-
-        #cant heavy attack while spot dodging
-        if self.spotDodge_timer > 30:
+        #cant heavy attack while dodging
+        if self.spotDodge_timer > 78 or self.roll_timer > 50:
             return
         
         #crouch heavy attack
         if click and not self.right_held and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 32
-            self.attack_cooldown = 100
+            self.attack_cooldown = 50
 
         #jumping heavy attack
         if click and not self.right_held and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 1
-            self.attack_cooldown = 90
+            self.attack_cooldown = 40
 
         #normal heavy attack
         if click and not self.right_held and self.attack_timer == 0 and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 22
-            self.attack_cooldown = 90
+            self.attack_cooldown = 40
         self.right_held = click
 
         #heavy hitbox stuff 
@@ -166,8 +163,8 @@ class plyr(Body):
     #basic movement yknow
     def move(self, keys, speed = 5):
         SWING_AIR_SPEED = 4
-        #cant move while spot dodging
-        if self.spotDodge_timer > 30:
+        #cant move while dodging
+        if self.spotDodge_timer > 78 or self.roll_timer > 50:
             return
         #movement while attacking
         if self.attack_timer > 0:
@@ -234,24 +231,35 @@ class plyr(Body):
             if self.x < 0:
                 self.x += speed  
 
-    def dodges(self, keys, speed = 20):
+    def dodges(self, keys, speed = 12):
         #spot dodge
         press = keys[pygame.K_SPACE]
         #will the spot dodge go through
-        if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0:
-            self.spotDodge_timer = 50
-        self.space_held = press
-        #if self.spotDodge_timer >= 50:
-            
+        if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0:
+            self.spotDodge_timer = 90
+
+        elif press and not self.space_held and self.spotDodge_timer > 78 and self.roll_timer == 0:
+            self.spotDodge_timer = 78
+            self.roll_timer = 78
+        self.space_held = press            
         #spot dodge cooldown
         if self.spotDodge_timer > 0:
             self.spotDodge_timer -= 1
         #how long the spot dodge is active for
-        if self.spotDodge_timer > 30:
+        if self.spotDodge_timer > 78:
             self.image = pygame.transform.scale(self.spotDodge, (100, 100))
 
-        if press and not self.space_held and self.roll_timer == 0:
-            self.roll_timer = 90
+        if self.roll_timer > 0:
+            self.roll_timer -= 1
+        if self.roll_timer > 58:
+            if self.facing:
+                self.x += speed
+            else:
+                self.x -= speed
+            self.x = max(0, min(self.x, 1380))
+            self.image = pygame.transform.scale(self.roll, (100, 100))
+
+        
             
 #the big man
 class Theseus(plyr):
