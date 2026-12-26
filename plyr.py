@@ -13,8 +13,11 @@ TAP_STRENGTH = -10.5 * 1.3
 #adds smoothness to jumps
 JUMP_BUFFER = 9
 
-#adds smoothness to attacks
-ATTACK_BUFFER = 9
+#adds smoothness to light attacks
+LIGHT_ATTACK_BUFFER = 9
+
+#adds smoothness to heavy attacks
+HEAVY_ATTACK_BUFFER = 10
 
 #so you can go faster in the air
 AIR_SPEED = 7.5
@@ -27,7 +30,8 @@ class plyr(Body):
         self.facing = True
         self.jump_held = False
         self.jump_buffer = 0
-        self.attack_buffer = 0
+        self.lattack_buffer = 0
+        self.hattack_buffer = 0
         self.top = 0
         self.height = 100
         self.left_held = False
@@ -66,12 +70,12 @@ class plyr(Body):
 
         #start the buffer
         if click and not self.left_held:
-            self.attack_buffer = ATTACK_BUFFER
+            self.lattack_buffer = LIGHT_ATTACK_BUFFER
         self.left_held = click
         
         #the attack buffer countdown
-        if self.attack_buffer > 0:
-            self.attack_buffer -= 1
+        if self.lattack_buffer > 0:
+            self.lattack_buffer -= 1
 
         #so attack cooldown is decreasing
         if self.attack_cooldown > 0:
@@ -82,19 +86,19 @@ class plyr(Body):
             return
 
         #crouch light attack
-        if self.attack_buffer > 0 and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
+        if self.lattack_buffer > 0 and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 17
             self.attack_cooldown = 30
         
         #jumping light attack
-        if self.attack_buffer > 0 and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
+        if self.lattack_buffer > 0 and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 1
             self.attack_cooldown = 25
 
         #normal light attack
-        if self.attack_buffer > 0 and self.attack_timer == 0 and self.attack_cooldown == 0:
+        if self.lattack_buffer > 0 and self.attack_timer == 0 and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 11
             self.attack_cooldown = 25
@@ -131,21 +135,30 @@ class plyr(Body):
         #cant heavy attack while dodging
         if self.spotDodge_timer > 50 or self.roll_timer > 22:
             return
+
+        #start the buffer
+        if click and not self.right_held:
+            self.hattack_buffer = HEAVY_ATTACK_BUFFER
+        self.right_held = click
+        
+        #the attack buffer countdown
+        if self.hattack_buffer > 0:
+            self.hattack_buffer -= 1
         
         #crouch heavy attack
-        if click and not self.right_held and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
+        if self.hattack_buffer > 0 and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 32
             self.attack_cooldown = 50
 
         #jumping heavy attack
-        if click and not self.right_held and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
+        if self.hattack_buffer > 0 and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 1
             self.attack_cooldown = 40
 
         #normal heavy attack
-        if click and not self.right_held and self.attack_timer == 0 and self.attack_cooldown == 0:
+        if self.hattack_buffer > 0 and self.attack_timer == 0 and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 22
             self.attack_cooldown = 40
