@@ -50,20 +50,20 @@ class plyr(Body):
         click = pygame.mouse.get_pressed()[0]
 
         #crouch light attack
-        if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+        if click and not self.left_held and self.attack_timer == 0 and keys[pygame.K_s]:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
-            self.attack_timer = 35
+            self.attack_timer = 17
 
         #jumping light attack
-        if click and not self.click_held and self.attack_timer == 0 and not self.on_ground:
+        if click and not self.left_held and self.attack_timer == 0 and not self.on_ground:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 1
 
         #normal light attack
-        if click and not self.click_held and self.attack_timer == 0:
+        if click and not self.left_held and self.attack_timer == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
-            self.attack_timer = 23
-        self.click_held = click
+            self.attack_timer = 11
+        self.left_held = click
 
         #hitbox stuff
         #on ground
@@ -89,26 +89,24 @@ class plyr(Body):
         click = pygame.mouse.get_pressed()[2]
 
         #crouch heavy attack
-        if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+        if click and not self.right_held and self.attack_timer == 0 and keys[pygame.K_s]:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
-            self.attack_timer = 65
+            self.attack_timer = 32
 
         #jumping heavy attack
-        if click and not self.click_held and self.attack_timer == 0 and not self.on_ground:
+        if click and not self.right_held and self.attack_timer == 0 and not self.on_ground:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 1 #SIX SEVEN >D
 
         #normal heavy attack
-        if click and not self.click_held and self.attack_timer == 0:
+        if click and not self.right_held and self.attack_timer == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
-            self.attack_timer = 55
-        self.click_held = click
+            self.attack_timer = 22
+        self.right_held = click
 
         #timer and hitbox stuff
         #on ground
         if self.attack_timer > 0 and self.on_ground:
-            self.attack_timer -= 1
-
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             else:
@@ -135,8 +133,6 @@ class plyr(Body):
                     self.x -= SWING_AIR_SPEED
             return
         
-        if self.attack_timer > 0:
-            return
         if keys[pygame.K_w] and not self.jump_held:
             self.jump_buffer = JUMP_BUFFER
         self.jump_held = keys[pygame.K_w]
