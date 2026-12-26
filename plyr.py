@@ -27,7 +27,9 @@ class plyr(Body):
         self.height = 100
         self.left_held = False
         self.right_held = False
+        self.space_held = False
         self.attack_timer = 0
+        self.spotDodge_timer = 0
 
     #so he can bleed
     def get_hurtbox(self):
@@ -36,8 +38,10 @@ class plyr(Body):
     #so he can be seen
     def render(self, surface):
         #makes mboi turn
+        #right
         if self.facing:
             surface.blit(self.image, (self.x, self.y))
+        #left
         else:
             ifextrawidth = self.image.get_width() - 100
             surface.blit(pygame.transform.flip(self.image, True, False), (self.x -ifextrawidth, self.y))
@@ -47,6 +51,7 @@ class plyr(Body):
 
     #small violence
     def light_attack(self, surface, keys):
+        #left click
         click = pygame.mouse.get_pressed()[0]
 
         #crouch light attack
@@ -65,27 +70,33 @@ class plyr(Body):
             self.attack_timer = 11
         self.left_held = click
 
-        #hitbox stuff
-        #on ground
+        #light timer and hitbox stuff
+        #light on ground
         if self.attack_timer > 0 and self.on_ground:
             self.attack_timer -= 1
-
+            #right
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            #left
             else:
                 attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            #hitbox
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
 
-        #off ground
+        #light off ground
         elif self.attack_timer > 0:
+            #right
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            #left
             else:
                 attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            #hitbox
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
 
     #big violence
     def heavy_attack(self, surface, keys):
+        #right click
         click = pygame.mouse.get_pressed()[2]
 
         #crouch heavy attack
@@ -104,78 +115,109 @@ class plyr(Body):
             self.attack_timer = 22
         self.right_held = click
 
-        #timer and hitbox stuff
-        #on ground
+        #heavy hitbox stuff 
+        #heavy on ground
         if self.attack_timer > 0 and self.on_ground:
+            #right
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            #left
             else:
                 attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            #hitbox
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
 
-        #off ground
+        #heavy off ground
         elif self.attack_timer > 0:
+            #right
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            #left
             else:
                 attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            #hitbox
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
             
-    #movement yknow
+    #basic movement yknow
     def move(self, keys, speed = 5):
         SWING_AIR_SPEED = 4
+        #movement while attacking
         if self.attack_timer > 0:
+            #attacking in the air
             if not self.on_ground:
                 body.GRAVITY = max(body.GRAVITY, 1)
-                if keys[pygame.K_d] and self.x + SWING_AIR_SPEED <= 1180:
+                #if moving right
+                if keys[pygame.K_d] and self.x + SWING_AIR_SPEED <= 1380:
                     self.x += SWING_AIR_SPEED
+                #if moving left
                 if keys[pygame.K_a] and self.x - SWING_AIR_SPEED >= 0:
                     self.x -= SWING_AIR_SPEED
             return
-        
+
+        #start the buffer
         if keys[pygame.K_w] and not self.jump_held:
             self.jump_buffer = JUMP_BUFFER
         self.jump_held = keys[pygame.K_w]
-
+        #jump if w was pressed during the buffer
         if self.jump_buffer > 0 and self.on_ground:
             self.vel_y = JUMP_STRENGTH
             self.on_ground = False
             self.jump_buffer = 0
-
+        #the jump buffer countdown
         if self.jump_buffer > 0:
             self.jump_buffer -= 1
 
+        #tap jump
         if not keys[pygame.K_w] and self.vel_y < TAP_STRENGTH:
             self.vel_y = TAP_STRENGTH
-
+        #jumping distance
         if not self.on_ground:
             speed = AIR_SPEED
 
+        #crouching
         if keys[pygame.K_s]:
             self.image = pygame.transform.scale(self.crouch, (100, 100))
             self.top = 40
             self.height = 60
             speed = 3.5
+            #crouching midair
             if self.on_ground == False:
                 body.GRAVITY = 7
+        #not crouching
         else:
             self.image = pygame.transform.scale(self.normal, (100, 100))
             self.top = 0
             self.height = 100
             body.GRAVITY = 0.4 * (1.3 ** 2)
-        
+
+        #moving right with D
         if keys[pygame.K_d]:
             self.x += speed
             self.facing = True
-            if self.x > 1180:
+            #the right edge of the world
+            if self.x > 1380:
                 self.x -= speed
-                
+
+        #moving left with A      
         if keys[pygame.K_a]:
             self.x -= speed
             self.facing = False
+            #the left edge of the world
             if self.x < 0:
-                self.x += speed
-                            
+                self.x += speed  
+
+    def iframes(self, keys, speed = 20):
+        #spot dodge
+        press = keys()[pygame.K_SPACE]
+        if press and self.space_held and self.on_ground:
+            self.image = pygame.transform.scale(self.iframes, (100, 100))
+            self.spotDodge_timer = 50
+        self.space_held = press
+        if self.spotDodge_timer > 0:
+            self.spotDodge_timer -= 1
+
+        
+
 #the big man
 class Theseus(plyr):
     def __init__(self, x, y):
