@@ -246,6 +246,22 @@ class plyr(Body):
             self.height = 100
             body.GRAVITY = 0.4 * (1.3 ** 2)
 
+        #sprinting right with D
+        if keys[pygame.K_d] and keys [pygame.K_LSHIFT]:
+            self.x += speed * 1.05
+            self.facing = True
+            #the right edge of the world
+            if self.x > 1380:
+                self.x -= speed
+
+        #sprinting left with A      
+        if keys[pygame.K_a] and keys [pygame.K_LSHIFT]:
+            self.x -= speed * 1.05
+            self.facing = False
+            #the left edge of the world
+            if self.x < 0:
+                self.x += speed  
+
         #moving right with D
         if keys[pygame.K_d]:
             self.x += speed
