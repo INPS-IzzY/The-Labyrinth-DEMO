@@ -30,6 +30,8 @@ class plyr(Body):
         self.space_held = False
         self.attack_timer = 0
         self.spotDodge_timer = 0
+        self.roll_timer = 0
+        self.attack_cooldown = 0
 
     #so he can bleed
     def get_hurtbox(self):
@@ -62,21 +64,23 @@ class plyr(Body):
             return
 
         #crouch light attack
-        if click and not self.left_held and self.attack_timer == 0 and keys[pygame.K_s]:
-            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
+        if click and not self.left_held and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
             self.attack_timer = 17
-
+            self.attack_cooldown = 25
+        
         #jumping light attack
-        if click and not self.left_held and self.attack_timer == 0 and not self.on_ground:
-            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
+        if click and not self.left_held and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
             self.attack_timer = 1
+            self.attack_cooldown = 20
 
         #normal light attack
-        if click and not self.left_held and self.attack_timer == 0:
-            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
+        if click and not self.left_held and self.attack_timer == 0 and self.attack_cooldown == 0:
             self.attack_timer = 11
+            self.attack_cooldown = 17
         self.left_held = click
 
+        while self.attack_timer > 0:
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
         #light timer and hitbox stuff
         #light on ground
         if self.attack_timer > 0 and self.on_ground:
@@ -222,16 +226,22 @@ class plyr(Body):
     def dodges(self, keys, speed = 20):
         #spot dodge
         press = keys[pygame.K_SPACE]
+        #will the spot dodge go through
         if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0:
             self.spotDodge_timer = 50
         self.space_held = press
+        #if self.spotDodge_timer >= 50:
+            
+        #spot dodge cooldown
         if self.spotDodge_timer > 0:
             self.spotDodge_timer -= 1
+        #how long the spot dodge is active for
         if self.spotDodge_timer > 30:
-            self.image = pygame.transform.scale(self.iframes, (100, 100))
+            self.image = pygame.transform.scale(self.spotDodge, (100, 100))
 
-        
-
+        if press and not self.space_held and self.roll_timer == 0:
+            self.roll_timer = 90
+            
 #the big man
 class Theseus(plyr):
     def __init__(self, x, y):
@@ -243,6 +253,7 @@ class Theseus(plyr):
         self.heavyAttack = pygame.image.load("theseush.png").convert_alpha()
         self.block = pygame.image.load("theseusb.png").convert_alpha()
         self.crouch = pygame.image.load("theseusc.png").convert_alpha()
-        self.iframes = pygame.image.load("theseusi.png").convert_alpha()
+        self.spotDodge = pygame.image.load("theseusd.png").convert_alpha()
+        self.roll = pygame.image.load("theseusr.png").convert_alpha()
         
         self.image = pygame.transform.scale(self.normal, (100, 100))
