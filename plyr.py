@@ -25,6 +25,8 @@ class plyr(Body):
         self.jump_buffer = 0
         self.top = 0
         self.height = 100
+        self.click_held = False
+        self.attack_timer = 0
 
     #so he can bleed
     def get_hurtbox(self):
@@ -41,8 +43,26 @@ class plyr(Body):
         #i wanna see him get hurt
         pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
 
+    #small violence
+    def light_attack(self, surface):
+        click = pygame.mouse.get_pressed()[0]
+        if click and not self.click_held and self.attack_timer == 0:
+            self.image = pygame.transform.scale(self.attack, (200, 100))
+            self.attack_timer = 30
+        self.click_held = click
+
+        if self.attack_timer > 0:
+            self.attack_timer -= 1
+            if self.facing:
+                attack_rect = pygame.Rect(self.x + 100, self.y + 20, 50, 60)
+            else:
+                attack_rect = pygame.Rect(self.x - 50, self.y + 20, 50, 60)
+            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+
     #movement yknow
     def move(self, keys, speed = 5):
+        if self.attack_timer > 0:
+            return
         if keys[pygame.K_w] and not self.jump_held:
             self.jump_buffer = JUMP_BUFFER
         self.jump_held = keys[pygame.K_w]
@@ -62,18 +82,16 @@ class plyr(Body):
             speed = AIR_SPEED
 
         if keys[pygame.K_s]:
-            self.image = self.crouch
+            self.image = pygame.transform.scale(self.crouch, (100, 100))
             self.top = 40
             self.height = 60
-            self.image = pygame.transform.scale(self.image, (100, 100))
             speed = 3.5
             if self.on_ground == False:
                 body.GRAVITY = 7
         else:
-            self.image = self.normal
+            self.image = pygame.transform.scale(self.normal, (100, 100))
             self.top = 0
             self.height = 100
-            self.image = pygame.transform.scale(self.image, (100, 100))
             body.GRAVITY = 0.4 * (1.3 ** 2)
         
         if keys[pygame.K_d]:
@@ -93,11 +111,11 @@ class Theseus(plyr):
     def __init__(self, x, y):
         super().__init__(x, y)
 
+        #current states
         self.normal = pygame.image.load("theseusn.png").convert_alpha()
         self.attack = pygame.image.load("theseusa.png").convert_alpha()
         self.block = pygame.image.load("theseusb.png").convert_alpha()
         self.crouch = pygame.image.load("theseusc.png").convert_alpha()
         self.iframes = pygame.image.load("theseusi.png").convert_alpha()
         
-        self.image = self.normal
-        self.image = pygame.transform.scale(self.image, (100, 100))
+        self.image = pygame.transform.scale(self.normal, (100, 100))
