@@ -25,7 +25,8 @@ class plyr(Body):
         self.jump_buffer = 0
         self.top = 0
         self.height = 100
-        self.click_held = False
+        self.left_held = False
+        self.right_held = False
         self.attack_timer = 0
 
     #so he can bleed
@@ -55,10 +56,8 @@ class plyr(Body):
 
         #jumping light attack
         if click and not self.click_held and self.attack_timer == 0 and not self.on_ground:
-            while not self.on_ground:
-                self.image = pygame.transform.scale(self.lightAttack, (200, 100))
-                self.attack_timer = 1
-            self.attack_timer = 23
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
+            self.attack_timer = 1
 
         #normal light attack
         if click and not self.click_held and self.attack_timer == 0:
@@ -78,10 +77,7 @@ class plyr(Body):
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
 
         #off ground
-        else:
-            while not self.on_ground:
-                self.attack_timer = 1
-                
+        elif self.attack_timer > 0:
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             else:
@@ -99,9 +95,8 @@ class plyr(Body):
 
         #jumping heavy attack
         if click and not self.click_held and self.attack_timer == 0 and not self.on_ground:
-            while not self.on_ground:
-                self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
-                self.attack_timer = 1 #SIX SEVEN >D
+            self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
+            self.attack_timer = 1 #SIX SEVEN >D
 
         #normal heavy attack
         if click and not self.click_held and self.attack_timer == 0:
@@ -121,10 +116,7 @@ class plyr(Body):
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
 
         #off ground
-        else:
-            while not self.on_ground:
-                self.attack_timer = 1
-                
+        elif self.attack_timer > 0:
             if self.facing:
                 attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             else:
@@ -133,6 +125,16 @@ class plyr(Body):
             
     #movement yknow
     def move(self, keys, speed = 5):
+        SWING_AIR_SPEED = 4
+        if self.attack_timer > 0:
+            if not self.on_ground:
+                body.GRAVITY = max(body.GRAVITY, 1)
+                if keys[pygame.K_d] and self.x + SWING_AIR_SPEED <= 1180:
+                    self.x += SWING_AIR_SPEED
+                if keys[pygame.K_a] and self.x - SWING_AIR_SPEED >= 0:
+                    self.x -= SWING_AIR_SPEED
+            return
+        
         if self.attack_timer > 0:
             return
         if keys[pygame.K_w] and not self.jump_held:
