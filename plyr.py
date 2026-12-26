@@ -33,7 +33,10 @@ class plyr(Body):
 
     #so he can bleed
     def get_hurtbox(self):
+        if self.spotDodge_timer > 30:
+            return pygame.Rect(0, 0, 0, 0)
         return pygame.Rect(self.x, self.y + self.top, 100, self.height)
+        
     
     #so he can be seen
     def render(self, surface):
@@ -53,6 +56,10 @@ class plyr(Body):
     def light_attack(self, surface, keys):
         #left click
         click = pygame.mouse.get_pressed()[0]
+
+        #cant light attack while spot dodging
+        if self.spotDodge_timer > 30:
+            return
 
         #crouch light attack
         if click and not self.left_held and self.attack_timer == 0 and keys[pygame.K_s]:
@@ -99,6 +106,9 @@ class plyr(Body):
         #right click
         click = pygame.mouse.get_pressed()[2]
 
+        #cant heavy attack while spot dodging
+        if self.spotDodge_timer > 30:
+            return
         #crouch heavy attack
         if click and not self.right_held and self.attack_timer == 0 and keys[pygame.K_s]:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
@@ -141,6 +151,9 @@ class plyr(Body):
     #basic movement yknow
     def move(self, keys, speed = 5):
         SWING_AIR_SPEED = 4
+        #cant move while spot dodging
+        if self.spotDodge_timer > 30:
+            return
         #movement while attacking
         if self.attack_timer > 0:
             #attacking in the air
@@ -206,15 +219,16 @@ class plyr(Body):
             if self.x < 0:
                 self.x += speed  
 
-    def iframes(self, keys, speed = 20):
+    def dodges(self, keys, speed = 20):
         #spot dodge
-        press = keys()[pygame.K_SPACE]
-        if press and self.space_held and self.on_ground:
-            self.image = pygame.transform.scale(self.iframes, (100, 100))
+        press = keys[pygame.K_SPACE]
+        if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0:
             self.spotDodge_timer = 50
         self.space_held = press
         if self.spotDodge_timer > 0:
             self.spotDodge_timer -= 1
+        if self.spotDodge_timer > 30:
+            self.image = pygame.transform.scale(self.iframes, (100, 100))
 
         
 

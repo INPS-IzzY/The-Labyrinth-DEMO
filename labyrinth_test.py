@@ -66,7 +66,7 @@ class Game:
         self.theo.apply_gravity(self.solids)
         self.theo.light_attack(self.screen, keys)
         self.theo.heavy_attack(self.screen, keys)
-        self.theo.iframes(self.screen, keys)
+        self.theo.dodges(keys)
         self.theo.render(self.screen)
 
     def draw_solids(self, surface):
