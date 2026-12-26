@@ -38,8 +38,9 @@ class plyr(Body):
         if self.facing:
             surface.blit(self.image, (self.x, self.y))
         else:
-            surface.blit(pygame.transform.flip(self.image, True, False), (self.x, self.y))
-        
+            ifextrawidth = self.image.get_width() - 100
+            surface.blit(pygame.transform.flip(self.image, True, False), (self.x -ifextrawidth, self.y))
+
         #i wanna see him get hurt
         pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
 
@@ -53,10 +54,11 @@ class plyr(Body):
 
         if self.attack_timer > 0:
             self.attack_timer -= 1
+
             if self.facing:
-                attack_rect = pygame.Rect(self.x + 100, self.y + 20, 50, 60)
+                attack_rect = pygame.Rect(self.x + 125, self.y + 20, 50, 60)
             else:
-                attack_rect = pygame.Rect(self.x - 50, self.y + 20, 50, 60)
+                attack_rect = pygame.Rect(self.x - 75, self.y + 20, 50, 60)
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
 
     #movement yknow
