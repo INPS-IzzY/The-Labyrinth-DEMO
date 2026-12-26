@@ -44,46 +44,92 @@ class plyr(Body):
         #i wanna see him get hurt
         pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
 
-    def attacks(self, surface, keys):
-        #small violence
-        def light_attack(self, surface, keys):
-            click = pygame.mouse.get_pressed()[0]
-            if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+    #small violence
+    def light_attack(self, surface, keys):
+        click = pygame.mouse.get_pressed()[0]
+
+        #crouch light attack
+        if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
+            self.attack_timer = 35
+
+        #jumping light attack
+        if click and not self.click_held and self.attack_timer == 0 and not self.on_ground:
+            while not self.on_ground:
                 self.image = pygame.transform.scale(self.lightAttack, (200, 100))
-                self.attack_timer = 35
-            if click and not self.click_held and self.attack_timer == 0:
-                self.image = pygame.transform.scale(self.lightAttack, (200, 100))
-                self.attack_timer = 23
-            self.click_held = click
+                self.attack_timer = 1
+            self.attack_timer = 23
 
-            if self.attack_timer > 0:
-                self.attack_timer -= 1
+        #normal light attack
+        if click and not self.click_held and self.attack_timer == 0:
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
+            self.attack_timer = 23
+        self.click_held = click
 
-                if self.facing:
-                    attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
-                else:
-                    attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
-                pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+        #hitbox stuff
+        #on ground
+        if self.attack_timer > 0 and self.on_ground:
+            self.attack_timer -= 1
 
-        #big violence
-        def heavy_attack(self, surface, keys):
-            click = pygame.mouse.get_pressed()[2]
-            if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+            if self.facing:
+                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            else:
+                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+
+        #off ground
+        else:
+            while not self.on_ground:
+                self.attack_timer = 1
+                
+            if self.facing:
+                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            else:
+                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+
+    #big violence
+    def heavy_attack(self, surface, keys):
+        click = pygame.mouse.get_pressed()[2]
+
+        #crouch heavy attack
+        if click and not self.click_held and self.attack_timer == 0 and keys[pygame.K_s]:
+            self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
+            self.attack_timer = 65
+
+        #jumping heavy attack
+        if click and not self.click_held and self.attack_timer == 0 and not self.on_ground:
+            while not self.on_ground:
                 self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
-                self.attack_timer = 67 #SIX SEVEN >D
-            if click and not self.click_held and self.attack_timer == 0:
-                self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
-                self.attack_timer = 55
-            self.click_held = click
+                self.attack_timer = 1 #SIX SEVEN >D
 
-            if self.attack_timer > 0:
-                self.attack_timer -= 1
+        #normal heavy attack
+        if click and not self.click_held and self.attack_timer == 0:
+            self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
+            self.attack_timer = 55
+        self.click_held = click
 
-                if self.facing:
-                    attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
-                else:
-                    attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
-                pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+        #timer and hitbox stuff
+        #on ground
+        if self.attack_timer > 0 and self.on_ground:
+            self.attack_timer -= 1
+
+            if self.facing:
+                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            else:
+                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+
+        #off ground
+        else:
+            while not self.on_ground:
+                self.attack_timer = 1
+                
+            if self.facing:
+                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+            else:
+                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
             
     #movement yknow
     def move(self, keys, speed = 5):

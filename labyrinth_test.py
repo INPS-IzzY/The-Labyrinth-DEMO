@@ -64,7 +64,8 @@ class Game:
         keys = pygame.key.get_pressed()
         self.theo.move(keys)
         self.theo.apply_gravity(self.solids)
-        self.theo.attacks(self.screen, keys)
+        self.theo.light_attack(self.screen, keys)
+        self.theo.heavy_attack(self.screen, keys)
         self.theo.render(self.screen)
 
     def draw_solids(self, surface):
