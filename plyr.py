@@ -13,6 +13,9 @@ TAP_STRENGTH = -10.5 * 1.3
 #adds smoothness to jumps
 JUMP_BUFFER = 9
 
+#adds smoothness to attacks
+ATTACK_BUFFER = 9
+
 #so you can go faster in the air
 AIR_SPEED = 7.5
 
@@ -24,6 +27,7 @@ class plyr(Body):
         self.facing = True
         self.jump_held = False
         self.jump_buffer = 0
+        self.attack_buffer = 0
         self.top = 0
         self.height = 100
         self.left_held = False
@@ -60,6 +64,15 @@ class plyr(Body):
         #left click
         click = pygame.mouse.get_pressed()[0]
 
+        #start the buffer
+        if click and not self.left_held:
+            self.attack_buffer = ATTACK_BUFFER
+        self.left_held = click
+        
+        #the attack buffer countdown
+        if self.attack_buffer > 0:
+            self.attack_buffer -= 1
+
         #so attack cooldown is decreasing
         if self.attack_cooldown > 0:
             self.attack_cooldown -= 1
@@ -69,25 +82,22 @@ class plyr(Body):
             return
 
         #crouch light attack
-        if click and not self.left_held and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
+        if self.attack_buffer > 0 and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 17
             self.attack_cooldown = 30
         
         #jumping light attack
-        if click and not self.left_held and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
+        if self.attack_buffer > 0 and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 1
             self.attack_cooldown = 25
 
         #normal light attack
-        if click and not self.left_held and self.attack_timer == 0 and self.attack_cooldown == 0:
+        if self.attack_buffer > 0 and self.attack_timer == 0 and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 11
             self.attack_cooldown = 25
-
-        #makes sure the button isnt being held
-        self.left_held = click
 
         #light timer and hitbox stuff
         #light on ground
