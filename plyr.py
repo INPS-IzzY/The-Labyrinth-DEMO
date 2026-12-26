@@ -9,6 +9,7 @@ import body
 #to diff from simple tap to hold
 JUMP_STRENGTH = -16.7 * 1.3
 TAP_STRENGTH = -10.5 * 1.3
+
 #adds smoothness to jumps
 JUMP_BUFFER = 9
 
@@ -59,6 +60,7 @@ class plyr(Body):
         #left click
         click = pygame.mouse.get_pressed()[0]
 
+        #so attack cooldown is decreasing
         if self.attack_cooldown > 0:
             self.attack_cooldown -= 1
 
@@ -83,6 +85,8 @@ class plyr(Body):
             self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 11
             self.attack_cooldown = 25
+
+        #makes sure the button isnt being held
         self.left_held = click
 
         #light timer and hitbox stuff
@@ -135,6 +139,8 @@ class plyr(Body):
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 22
             self.attack_cooldown = 40
+
+        #makes sure the button isnt being held
         self.right_held = click
 
         #heavy hitbox stuff 
@@ -164,7 +170,9 @@ class plyr(Body):
     def move(self, keys, speed = 5):
         SWING_AIR_SPEED = 4
         #cant move while dodging
-        if self.spotDodge_timer > 50 or self.roll_timer > 22:
+        if self.spotDodge_timer > 50 or self.roll_timer > 30:
+            return
+        if self.roll_timer > 22 and self.on_ground:
             return
         #movement while attacking
         if self.attack_timer > 0:
@@ -231,22 +239,27 @@ class plyr(Body):
             if self.x < 0:
                 self.x += speed  
 
-    def dodges(self, keys, speed = 12):
+    def dodges(self, keys, speed = 14):
+
         #spot dodge
         press = keys[pygame.K_SPACE]
+
         #will the spot dodge go through
         if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0:
             self.spotDodge_timer = 70
 
+        #will the player roll
         elif press and not self.space_held and self.spotDodge_timer > 50 and self.roll_timer == 0:
             self.spotDodge_timer = 50
             self.roll_timer = 50
 
-        elif press and not self.space_held and not self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0:
+        #air roll
+        elif press and not self.space_held and not self.on_ground and self.spotDodge_timer == 0 and self.roll_timer == 0 and self.attack_timer == 0:
             self.spotDodge_timer = 50
             self.roll_timer = 50
             body.GRAVITY = 0.4 * (1.3 ** 2)
 
+        #makes sure the button isnt held
         self.space_held = press
 
         #spot dodge cooldown
@@ -257,15 +270,25 @@ class plyr(Body):
         if self.spotDodge_timer > 50:
             self.image = pygame.transform.scale(self.spotDodge, (100, 100))
 
+        #roll cooldown
         if self.roll_timer > 0:
             self.roll_timer -= 1
-        if self.roll_timer > 30:
-            if self.roll_timer > 36:
+        #when roll is active
+        if self.roll_timer > 25:
+            if not self.on_ground:
+                speed = 10
+            #keeps the roll straight mid air
+            if self.roll_timer > 30:
                 self.vel_y = 0
+            else:
+                body.GRAVITY = 2
+            #if facing right
             if self.facing:
                 self.x += speed
+            #if facing left
             else:
                 self.x -= speed
+            #keeps him on the screen
             self.x = max(0, min(self.x, 1380))
             self.image = pygame.transform.scale(self.roll, (100, 100))
 
