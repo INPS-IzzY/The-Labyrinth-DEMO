@@ -59,28 +59,32 @@ class plyr(Body):
         #left click
         click = pygame.mouse.get_pressed()[0]
 
+        if self.attack_cooldown > 0:
+            self.attack_cooldown -= 1
+
         #cant light attack while spot dodging
         if self.spotDodge_timer > 30:
             return
 
         #crouch light attack
         if click and not self.left_held and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 17
-            self.attack_cooldown = 25
+            self.attack_cooldown = 30
         
         #jumping light attack
         if click and not self.left_held and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 1
-            self.attack_cooldown = 20
+            self.attack_cooldown = 25
 
         #normal light attack
         if click and not self.left_held and self.attack_timer == 0 and self.attack_cooldown == 0:
+            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
             self.attack_timer = 11
-            self.attack_cooldown = 17
+            self.attack_cooldown = 25
         self.left_held = click
 
-        while self.attack_timer > 0:
-            self.image = pygame.transform.scale(self.lightAttack, (200, 100))
         #light timer and hitbox stuff
         #light on ground
         if self.attack_timer > 0 and self.on_ground:
@@ -110,23 +114,30 @@ class plyr(Body):
         #right click
         click = pygame.mouse.get_pressed()[2]
 
+        if self.attack_cooldown > 0:
+            self.attack_cooldown -= 1
+
         #cant heavy attack while spot dodging
         if self.spotDodge_timer > 30:
             return
+        
         #crouch heavy attack
-        if click and not self.right_held and self.attack_timer == 0 and keys[pygame.K_s]:
+        if click and not self.right_held and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 32
+            self.attack_cooldown = 100
 
         #jumping heavy attack
-        if click and not self.right_held and self.attack_timer == 0 and not self.on_ground:
+        if click and not self.right_held and self.attack_timer == 0 and not self.on_ground and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
-            self.attack_timer = 1 #SIX SEVEN >D
+            self.attack_timer = 1
+            self.attack_cooldown = 90
 
         #normal heavy attack
-        if click and not self.right_held and self.attack_timer == 0:
+        if click and not self.right_held and self.attack_timer == 0 and self.attack_cooldown == 0:
             self.image = pygame.transform.scale(self.heavyAttack, (200, 100))
             self.attack_timer = 22
+            self.attack_cooldown = 90
         self.right_held = click
 
         #heavy hitbox stuff 
