@@ -35,7 +35,7 @@ class plyr(Body):
 
     #so he can bleed
     def get_hurtbox(self):
-        if self.spotDodge_timer > 78 or self.roll_timer > 58:
+        if self.spotDodge_timer > 50 or self.roll_timer > 58:
             return pygame.Rect(0, 0, 0, 0)
         return pygame.Rect(self.x, self.y + self.top, 100, self.height)
         
@@ -63,7 +63,7 @@ class plyr(Body):
             self.attack_cooldown -= 1
 
         #cant light attack while dodging
-        if self.spotDodge_timer > 78 or self.roll_timer > 50:
+        if self.spotDodge_timer > 50 or self.roll_timer > 50:
             return
 
         #crouch light attack
@@ -115,7 +115,7 @@ class plyr(Body):
         click = pygame.mouse.get_pressed()[2]
 
         #cant heavy attack while dodging
-        if self.spotDodge_timer > 78 or self.roll_timer > 50:
+        if self.spotDodge_timer > 50 or self.roll_timer > 50:
             return
         
         #crouch heavy attack
@@ -164,7 +164,7 @@ class plyr(Body):
     def move(self, keys, speed = 5):
         SWING_AIR_SPEED = 4
         #cant move while dodging
-        if self.spotDodge_timer > 78 or self.roll_timer > 50:
+        if self.spotDodge_timer > 50 or self.roll_timer > 50:
             return
         #movement while attacking
         if self.attack_timer > 0:
@@ -236,22 +236,24 @@ class plyr(Body):
         press = keys[pygame.K_SPACE]
         #will the spot dodge go through
         if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0:
-            self.spotDodge_timer = 90
+            self.spotDodge_timer = 70
 
-        elif press and not self.space_held and self.spotDodge_timer > 78 and self.roll_timer == 0:
-            self.spotDodge_timer = 78
-            self.roll_timer = 78
-        self.space_held = press            
+        elif press and not self.space_held and self.spotDodge_timer > 50 and self.roll_timer == 0:
+            self.spotDodge_timer = 50
+            self.roll_timer = 50
+        self.space_held = press
+
         #spot dodge cooldown
         if self.spotDodge_timer > 0:
             self.spotDodge_timer -= 1
+
         #how long the spot dodge is active for
-        if self.spotDodge_timer > 78:
+        if self.spotDodge_timer > 50:
             self.image = pygame.transform.scale(self.spotDodge, (100, 100))
 
         if self.roll_timer > 0:
             self.roll_timer -= 1
-        if self.roll_timer > 58:
+        if self.roll_timer > 30:
             if self.facing:
                 self.x += speed
             else:
