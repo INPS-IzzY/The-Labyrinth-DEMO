@@ -341,7 +341,7 @@ class plyr(Body):
 
     #blocking
     def get_blockbox(self, keys):
-        if keys[pygame.K_f] and self.on_ground and self.attack_timer == 0:
+        if keys[pygame.K_f] and self.on_ground and self.attack_timer == 0 and self.spotDodge_timer <= 50 and self.roll_timer <= 22:
             self.blocking = True
             self.image = pygame.transform.scale(self.block, (100, 100))
             return pygame.Rect(self.x - 15, self.y - 15, 130, 130)
@@ -349,7 +349,7 @@ class plyr(Body):
             self.blocking = False
             return pygame.Rect(self.x, self.y, 0, 0)
     def blocks(self, surface, keys):
-        pygame.draw.rect(surface, (0, 255, 160), self.get_blockbox, 2)
+        pygame.draw.rect(surface, (0, 255, 160), self.get_blockbox(keys), 2)
             
 #the big man
 class Theseus(plyr):
