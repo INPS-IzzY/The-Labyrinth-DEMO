@@ -37,6 +37,7 @@ class plyr(Body):
         self.left_held = False
         self.right_held = False
         self.space_held = False
+        self.blocking = False
         self.attack_timer = 0
         self.spotDodge_timer = 0
         self.roll_timer = 0
@@ -83,6 +84,10 @@ class plyr(Body):
 
         #cant light attack while dodging
         if self.spotDodge_timer > 50 or self.roll_timer > 22:
+            return
+
+        #cant light attack while blocking
+        if self.blocking:
             return
 
         #crouch light attack
@@ -143,6 +148,10 @@ class plyr(Body):
 
         #cant heavy attack while dodging
         if self.spotDodge_timer > 50 or self.roll_timer > 22:
+            return
+
+        #cant light attack while blocking
+        if self.blocking:
             return
         
         #crouch heavy attack
@@ -209,9 +218,9 @@ class plyr(Body):
                 if keys[pygame.K_a] and self.x - SWING_AIR_SPEED >= 0:
                     self.x -= SWING_AIR_SPEED
             return
-
+        
         #start the buffer
-        if keys[pygame.K_w] and not self.jump_held:
+        if keys[pygame.K_w] and not self.jump_held and not self.blocking:
             self.jump_buffer = JUMP_BUFFER
         self.jump_held = keys[pygame.K_w]
         #jump if w was pressed during the buffer
@@ -231,7 +240,7 @@ class plyr(Body):
             speed = AIR_SPEED
 
         #crouching
-        if keys[pygame.K_s]:
+        if keys[pygame.K_s] and not self.blocking:
             self.image = pygame.transform.scale(self.crouch, (100, 100))
             self.top = 40
             self.height = 60
@@ -246,6 +255,9 @@ class plyr(Body):
             self.height = 100
             body.GRAVITY = 0.4 * (1.3 ** 2)
 
+        if self.blocking:
+            speed = 2.5
+        
         #sprinting right with D
         if keys[pygame.K_d] and keys [pygame.K_LSHIFT]:
             self.x += speed * 1.6
@@ -330,9 +342,11 @@ class plyr(Body):
     #blocking
     def blocking(self, surface, keys):
         if keys[pygame.K_f] and self.on_ground:
+            self.blocking = True
             self.image = pygame.transform.scale(self.parry, (100, 100))
             block_box = pygame.Rect(self.x - 15, self.y - 15, 130, 130)
         else:
+            self.blocking = False
             block_box = pygame.Rect(self.x, self.y, 0, 0)
         pygame.draw.rect(surface, (0, 255, 160), block_box, 2)
             
