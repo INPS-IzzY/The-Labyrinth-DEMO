@@ -67,7 +67,7 @@ class Game:
         self.theo.light_attack(self.screen, keys)
         self.theo.heavy_attack(self.screen, keys)
         self.theo.dodges(keys)
-        self.theo.blocking(self.screen, keys)
+        self.theo.blocks(self.screen, keys)
         self.theo.render(self.screen)
 
     def draw_solids(self, surface):

@@ -259,7 +259,7 @@ class plyr(Body):
             speed = 2.5
         
         #sprinting right with D
-        if keys[pygame.K_d] and keys [pygame.K_LSHIFT]:
+        if keys[pygame.K_d] and keys [pygame.K_LSHIFT] and not self.blocking:
             self.x += speed * 1.6
             self.facing = True
             
@@ -271,7 +271,7 @@ class plyr(Body):
             
 
         #sprinting left with A      
-        if keys[pygame.K_a] and keys [pygame.K_LSHIFT]:
+        if keys[pygame.K_a] and keys [pygame.K_LSHIFT] and not self.blocking:
             self.x -= speed * 1.6
             self.facing = False
             
@@ -291,11 +291,11 @@ class plyr(Body):
         press = keys[pygame.K_SPACE]
 
         #will the spot dodge go through
-        if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0:
+        if press and not self.space_held and self.on_ground and self.spotDodge_timer == 0 and self.attack_timer == 0 and not self.blocking:
             self.spotDodge_timer = 70
 
         #will the player roll
-        elif press and not self.space_held and self.spotDodge_timer > 50 and self.roll_timer == 0:
+        elif press and not self.space_held and self.spotDodge_timer > 50 and self.roll_timer == 0 and not self.blocking:
             self.spotDodge_timer = 50
             self.roll_timer = 50
 
@@ -340,15 +340,16 @@ class plyr(Body):
             self.image = pygame.transform.scale(self.roll, (100, 100))
 
     #blocking
-    def blocking(self, surface, keys):
-        if keys[pygame.K_f] and self.on_ground:
+    def get_blockbox(self, keys):
+        if keys[pygame.K_f] and self.on_ground and self.attack_timer == 0:
             self.blocking = True
-            self.image = pygame.transform.scale(self.parry, (100, 100))
-            block_box = pygame.Rect(self.x - 15, self.y - 15, 130, 130)
+            self.image = pygame.transform.scale(self.block, (100, 100))
+            return pygame.Rect(self.x - 15, self.y - 15, 130, 130)
         else:
             self.blocking = False
-            block_box = pygame.Rect(self.x, self.y, 0, 0)
-        pygame.draw.rect(surface, (0, 255, 160), block_box, 2)
+            return pygame.Rect(self.x, self.y, 0, 0)
+    def blocks(self, surface, keys):
+        pygame.draw.rect(surface, (0, 255, 160), self.get_blockbox, 2)
             
 #the big man
 class Theseus(plyr):
