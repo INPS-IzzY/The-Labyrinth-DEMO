@@ -7,6 +7,7 @@ import time
 from mobs.enemies import Harpy, Siren
 from plyr import Theseus
 from solids import Solid
+from test import enemy_hitbox
 
 
 pygame.init()
@@ -69,6 +70,10 @@ class Game:
         self.theo.dodges(keys)
         self.theo.blocks(self.screen, keys)
         self.theo.render(self.screen)
+
+    def testing(surface):
+        enemy_hitbox(surface)
+        pygame.draw.rect(surface, (255, 255, 255), enemy_hitbox, 2)
 
     def draw_solids(self, surface):
         for solid in self.solids:
