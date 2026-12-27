@@ -132,10 +132,6 @@ class plyr(Body):
         #right click
         click = pygame.mouse.get_pressed()[2]
 
-        #cant heavy attack while dodging
-        if self.spotDodge_timer > 50 or self.roll_timer > 22:
-            return
-
         #start the buffer
         if click and not self.right_held:
             self.hattack_buffer = HEAVY_ATTACK_BUFFER
@@ -144,6 +140,10 @@ class plyr(Body):
         #the attack buffer countdown
         if self.hattack_buffer > 0:
             self.hattack_buffer -= 1
+
+        #cant heavy attack while dodging
+        if self.spotDodge_timer > 50 or self.roll_timer > 22:
+            return
         
         #crouch heavy attack
         if self.hattack_buffer > 0 and self.attack_timer == 0 and keys[pygame.K_s] and self.attack_cooldown == 0:
