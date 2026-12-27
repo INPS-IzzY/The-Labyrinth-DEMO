@@ -272,6 +272,7 @@ class plyr(Body):
         #keeps him on screen
         self.x = max(0, min(self.x, 1380))
 
+    #dodging and iframes stuff, soulslike bread and butter
     def dodges(self, keys, speed = 14):
 
         #spot dodge
@@ -326,7 +327,14 @@ class plyr(Body):
             #the animation
             self.image = pygame.transform.scale(self.roll, (100, 100))
 
-        
+    #blocking
+    def blocking(self, keys, surface):
+        if keys[pygame.K_f]:
+            self.image = pygame.transform.scale(self.parry, (100, 100))
+            block_box = pygame.Rect(self.x + 100, self.y, 130, 130)
+        else:
+            block_box = pygame.Rect(self.x + 100, self.y, 0, 0)
+        pygame.draw.rect(surface, (0, 255, 160), block_box, 2)
             
 #the big man
 class Theseus(plyr):
@@ -341,5 +349,6 @@ class Theseus(plyr):
         self.crouch = pygame.image.load("theseusc.png").convert_alpha()
         self.spotDodge = pygame.image.load("theseusd.png").convert_alpha()
         self.roll = pygame.image.load("theseusr.png").convert_alpha()
+        self.parry = pygame.image.load("theseusp.png").convert_alpha()
         
         self.image = pygame.transform.scale(self.normal, (100, 100))

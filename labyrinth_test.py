@@ -60,13 +60,14 @@ class Game:
         self.theo = Theseus(640,360)
         self.theo.render(self.screen)
 
-    def TheseusMove(self):
+    def Theseus(self):
         keys = pygame.key.get_pressed()
         self.theo.move(keys)
         self.theo.apply_gravity(self.solids)
         self.theo.light_attack(self.screen, keys)
         self.theo.heavy_attack(self.screen, keys)
         self.theo.dodges(keys)
+        self.theo.blocking(self.screen, keys)
         self.theo.render(self.screen)
 
     def draw_solids(self, surface):
@@ -87,7 +88,7 @@ class Game:
                     sys.exit()
             self.screen.fill((255, 255, 255))
             self.scene.draw(self.screen)
-            self.TheseusMove()
+            self.Theseus()
             #temporarily removeing the monsters from the game for testing purposes
             #self.sirensMove()
             #self.harpyMove()
