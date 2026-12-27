@@ -44,7 +44,7 @@ class plyr(Body):
 
     #so he can bleed
     def get_hurtbox(self):
-        if self.spotDodge_timer > 50 or self.roll_timer > 30:
+        if self.spotDodge_timer > 50 or self.roll_timer > 25:
             return pygame.Rect(0, 0, 0, 0)
         return pygame.Rect(self.x, self.y + self.top, 100, self.height)
         
@@ -190,10 +190,10 @@ class plyr(Body):
             pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
             
     #basic movement yknow
-    def move(self, keys, speed = 5):
+    def move(self, keys, speed = 6):
         SWING_AIR_SPEED = 4
         #cant move while dodging
-        if self.spotDodge_timer > 50 or self.roll_timer > 30:
+        if self.spotDodge_timer > 50 or self.roll_timer > 25:
             return
         if self.roll_timer > 22 and self.on_ground:
             return
@@ -248,35 +248,29 @@ class plyr(Body):
 
         #sprinting right with D
         if keys[pygame.K_d] and keys [pygame.K_LSHIFT]:
-            self.x += speed * 1.05
+            self.x += speed * 1.6
             self.facing = True
-            #the right edge of the world
-            if self.x > 1380:
-                self.x -= speed
+            
+
+        #walking right with D
+        elif keys[pygame.K_d]:
+            self.x += speed
+            self.facing = True
+            
 
         #sprinting left with A      
         if keys[pygame.K_a] and keys [pygame.K_LSHIFT]:
-            self.x -= speed * 1.05
+            self.x -= speed * 1.6
             self.facing = False
-            #the left edge of the world
-            if self.x < 0:
-                self.x += speed  
+            
 
-        #moving right with D
-        if keys[pygame.K_d]:
-            self.x += speed
-            self.facing = True
-            #the right edge of the world
-            if self.x > 1380:
-                self.x -= speed
-
-        #moving left with A      
-        if keys[pygame.K_a]:
+        #walking left with A      
+        elif keys[pygame.K_a]:
             self.x -= speed
             self.facing = False
-            #the left edge of the world
-            if self.x < 0:
-                self.x += speed  
+
+        #keeps him on screen
+        self.x = max(0, min(self.x, 1380))
 
     def dodges(self, keys, speed = 14):
 
@@ -329,6 +323,7 @@ class plyr(Body):
                 self.x -= speed
             #keeps him on the screen
             self.x = max(0, min(self.x, 1380))
+            #the animation
             self.image = pygame.transform.scale(self.roll, (100, 100))
 
         
