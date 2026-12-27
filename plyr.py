@@ -328,12 +328,12 @@ class plyr(Body):
             self.image = pygame.transform.scale(self.roll, (100, 100))
 
     #blocking
-    def blocking(self, keys, surface):
-        if keys[pygame.K_f]:
+    def blocking(self, surface, keys):
+        if keys[pygame.K_f] and self.on_ground:
             self.image = pygame.transform.scale(self.parry, (100, 100))
-            block_box = pygame.Rect(self.x + 100, self.y, 130, 130)
+            block_box = pygame.Rect(self.x - 15, self.y - 15, 130, 130)
         else:
-            block_box = pygame.Rect(self.x + 100, self.y, 0, 0)
+            block_box = pygame.Rect(self.x, self.y, 0, 0)
         pygame.draw.rect(surface, (0, 255, 160), block_box, 2)
             
 #the big man
