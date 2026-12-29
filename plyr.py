@@ -114,23 +114,23 @@ class plyr(Body):
             self.attack_timer -= 1
             #right
             if self.facing:
-                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+                lattack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             #left
             else:
-                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+                lattack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
             #hitbox
-            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+            pygame.draw.rect(surface, (0, 255, 0), lattack_rect, 2)
 
         #light off ground
         elif self.attack_timer > 0:
             #right
             if self.facing:
-                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+                lattack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             #left
             else:
-                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+                lattack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
             #hitbox
-            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+            pygame.draw.rect(surface, (0, 255, 0), lattack_rect, 2)
 
     #big violence
     def heavy_attack(self, surface, keys):
@@ -180,24 +180,24 @@ class plyr(Body):
         if self.attack_timer > 0 and self.on_ground:
             #right
             if self.facing:
-                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+                hattack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             #left
             else:
-                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+                hattack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
             #hitbox
-            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
+            pygame.draw.rect(surface, (0, 255, 0), hattack_rect, 2)
 
         #heavy off ground
         elif self.attack_timer > 0:
             #right
             if self.facing:
-                attack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
+                hattack_rect = pygame.Rect(self.x + 100, self.y, 100, 100)
             #left
             else:
-                attack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
+                hattack_rect = pygame.Rect(self.x - 100, self.y, 100, 100)
             #hitbox
-            pygame.draw.rect(surface, (0, 255, 0), attack_rect, 2)
-            
+            pygame.draw.rect(surface, (0, 255, 0), hattack_rect, 2)
+
     #basic movement yknow
     def move(self, keys, speed = 6):
         SWING_AIR_SPEED = 4
