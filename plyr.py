@@ -43,7 +43,7 @@ class plyr(Body):
         self.roll_timer = 0
         self.attack_cooldown = 0
         self.max_hp = 100
-        self.cur_hp = 100
+        self.cur_hp = 17
 
     #so he can bleed
     def get_hurtbox(self):
@@ -73,8 +73,9 @@ class plyr(Body):
             surface.blit(self.empty, (60 + (i * 30), 30))
         cur_hearts = self.cur_hp // 20
         for i in range(cur_hearts):
-            leftover = self.cur_hp % 20
-            surface.blit(self.full, (30 + (cur_hearts * 30), 30), (0, 0, leftover * 1.5, 30))
+            surface.blit(self.full, (30 + (i * 30), 30))
+        leftover = self.cur_hp % 20
+        surface.blit(self.full, (30 + (cur_hearts * 30), 30), (0, 0, leftover * 1.5, 30))
 
     #small violence
     def light_attack(self, surface, keys):
