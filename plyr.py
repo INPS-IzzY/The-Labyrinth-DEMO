@@ -42,6 +42,8 @@ class plyr(Body):
         self.spotDodge_timer = 0
         self.roll_timer = 0
         self.attack_cooldown = 0
+        self.max_hp = 100
+        self.cur_hp = 100
 
     #so he can bleed
     def get_hurtbox(self):
@@ -63,6 +65,14 @@ class plyr(Body):
 
         #i wanna see him get hurt
         pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
+
+    def hp(self, surface):
+        max_hearts = self.max_hp // 20
+        for i in range(max_hearts):
+            surface.blit(self.empty, (30 + (i * 30), 30))
+        cur_hearts = self.cur_hp // 20
+        for i in range(cur_hearts):
+            surface.set_clip()
 
     #small violence
     def light_attack(self, surface, keys):
@@ -367,3 +377,8 @@ class Theseus(plyr):
         self.parry = pygame.image.load("theseusp.png").convert_alpha()
         
         self.image = pygame.transform.scale(self.normal, (100, 100))
+
+        #hearts
+        self.full = pygame.transform.scale(pygame.image.load("heart_full.png").convert_alpha(), (30, 30))
+        self.empty = pygame.transform.scale(pygame.image.load("heart_empty.png").convert_alpha(), (30, 30))
+        self.final = pygame.transform.scale(pygame.image.load("heart_final.png").convert_alpha(), (30, 30))

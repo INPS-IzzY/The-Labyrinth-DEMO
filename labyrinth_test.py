@@ -70,6 +70,7 @@ class Game:
         self.theo.dodges(keys)
         self.theo.blocks(self.screen, keys)
         self.theo.render(self.screen)
+        self.theo.hp(self.screen)
 
     def testing(surface):
         enemy_hitbox(surface)
