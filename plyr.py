@@ -67,12 +67,14 @@ class plyr(Body):
         pygame.draw.rect(surface, (255, 0, 0), self.get_hurtbox(), 2)
 
     def hp(self, surface):
-        max_hearts = self.max_hp // 20
+        surface.blit(self.final, (30, 30))
+        max_hearts = (self.max_hp - 20) // 20
         for i in range(max_hearts):
-            surface.blit(self.empty, (30 + (i * 30), 30))
+            surface.blit(self.empty, (60 + (i * 30), 30))
         cur_hearts = self.cur_hp // 20
         for i in range(cur_hearts):
-            surface.set_clip()
+            leftover = self.cur_hp % 20
+            surface.blit(self.full, (30 + (cur_hearts * 30), 30), (0, 0, leftover * 1.5, 30))
 
     #small violence
     def light_attack(self, surface, keys):
